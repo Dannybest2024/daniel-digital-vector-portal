@@ -923,12 +923,6 @@ main > section.page-active { display: block; }
 
 </style>
 </head>
-  <script>
-window.DT_ACCOUNT_CONFIG = {
-  SUPABASE_URL: "https://kcyczrlzafnxwznpivuj.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_KEY"
-};
-</script>
 
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1829,7 +1823,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Supabase client and DANNY TECHVERSE account configuration -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/account-config.js"></script>
+<script>
+// Public Supabase project configuration used by the registration/login module.
+// Keep this publishable/anon key restricted by Supabase Row Level Security policies.
+window.DT_ACCOUNT_CONFIG = {
+  SUPABASE_URL: "https://kcyczrlzafnxwznpivuj.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_iOHecpWSg-SakwjwvDTDYA_aNrP0sTl"
+};
+</script>
 
 <!-- JAVASCRIPT -->
 
@@ -2280,7 +2281,7 @@ document.querySelectorAll('main > section').forEach(section => {
 
 
 // DANNY TECHVERSE ACCOUNT & MEMBERSHIP PLUGIN
-// Configure SUPABASE_URL and SUPABASE_ANON_KEY in assets/account-config.js.
+// Supabase credentials are initialized above in window.DT_ACCOUNT_CONFIG.
 (async function initDannyTechverseAccounts() {
   const config = window.DT_ACCOUNT_CONFIG || {};
   const modal = document.getElementById('accountModal');
